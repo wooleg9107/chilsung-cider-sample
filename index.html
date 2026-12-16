@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chilsung Cider · 칠성사이다 (SAMPLE)</title>
+<meta name="claude:search" content="A sample multilingual product explainer page for a Korean cider, opened from a QR code on a store shelf talker. Visitors switch between Simplified Chinese, Traditional Chinese, Japanese, English and Korean tabs to read the taste, a classic Korean food pairing and a fun fact. Green mobile card layout marked as a sample.">
+<style>
+  :root{
+    --green:#0b7a3e; --green-dark:#075a2d; --mint:#e9f6ee; --ink:#1d2b24; --sub:#5b6b62; --line:#d6e6dc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans CJK KR","Noto Sans CJK SC","Noto Sans CJK JP","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+       background:#f4f8f5;color:var(--ink);line-height:1.55}
+  .wrap{max-width:480px;margin:0 auto;background:#fff;min-height:100vh}
+  .sample{background:#cd3117;color:#fff;font-size:12px;font-weight:700;text-align:center;padding:6px 8px;letter-spacing:.02em}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+  .tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;
+       padding:7px 14px;font-size:14px;font-family:inherit;cursor:pointer}
+  .tabs button.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+  .hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;padding:34px 22px 30px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;
+       background:radial-gradient(circle,rgba(255,255,255,.22) 0 12%,transparent 13%) 0 0/36px 36px}
+  .brand{font-size:13px;opacity:.85;letter-spacing:.08em}
+  .name{font-size:32px;font-weight:800;margin-top:6px;line-height:1.2}
+  .tag{font-size:18px;margin-top:10px;font-weight:600}
+  .since{display:inline-block;margin-top:14px;border:1.5px solid rgba(255,255,255,.8);border-radius:6px;padding:3px 10px;font-size:13px;font-weight:700}
+  section{padding:20px 22px;border-bottom:1px solid var(--line)}
+  h2{font-size:15px;color:var(--green);margin-bottom:8px;font-weight:800}
+  p{font-size:16px}
+  .combo{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--mint);border-radius:14px;padding:14px 12px;margin:10px 0 8px}
+  .item{flex:1;text-align:center;font-size:13px;color:var(--ink);font-weight:700}
+  .item .ic{font-size:30px;display:block;margin-bottom:4px}
+  .plus{font-size:20px;color:var(--green);font-weight:800}
+  .note{font-size:14px;color:var(--sub)}
+  .fact{background:#fff8e6;border-radius:14px;padding:14px 16px}
+  .fact p{font-size:15px}
+  .cta{margin:20px 22px;background:var(--green);color:#fff;text-align:center;border-radius:12px;padding:14px;font-weight:700;font-size:16px}
+  .memo{margin:0 22px 18px;border:1.5px dashed #cd3117;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#8a2a17}
+  footer{padding:18px 22px 28px;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sample">SAMPLE · 본부 승인 전 내부 제안용 시안</div>
+  <nav class="tabs" id="tabs"></nav>
+
+  <header class="hero">
+    <div class="name">칠성사이다<br>Chilsung Cider</div>
+    <div class="tag" data-k="tag"></div>
+    <div class="since">SINCE 1950</div>
+  </header>
+
+  <section>
+    <h2 data-k="tasteH"></h2>
+    <p data-k="taste"></p>
+  </section>
+
+  <section>
+    <h2 data-k="howH"></h2>
+    <div class="combo">
+      <div class="item"><span class="ic">🍱</span><span data-k="gimbap"></span></div>
+      <div class="plus">+</div>
+      <div class="item"><span class="ic">🥚</span><span data-k="egg"></span></div>
+      <div class="plus">+</div>
+      <div class="item"><span class="ic">🥤</span>Chilsung Cider</div>
+    </div>
+    <p class="note" data-k="how"></p>
+  </section>
+
+  <section>
+    <div class="fact">
+      <h2 data-k="factH"></h2>
+      <p data-k="fact"></p>
+    </div>
+  </section>
+
+  <div class="cta" data-k="cta"></div>
+
+  <div class="memo">시안 메모(한국어 전용) · 본부 승인 시 추가: "한국 판매 1위" 문구와 근거(조사기관·기간) 표기 / 외국어 문구 원어민 검수 / 공식 사이트 주소 확정 후 QR 연결</div>
+
+  <footer data-k="foot"></footer>
+</div>
+
+<script>
+const T = {
+  ko:{label:"한국어", tag:"1950년부터, 한국의 사이다",
+      tasteH:"어떤 맛인가요?", taste:"맑고 깨끗한 청량감의 한국 탄산음료입니다.",
+      howH:"한국 사람은 이렇게 즐겨요", gimbap:"김밥", egg:"삶은 계란",
+      how:"김밥, 삶은 계란, 칠성사이다. 한국 사람들이 소풍 갈 때 챙기는 조합으로 '소풍삼합'이라고 부릅니다.",
+      factH:"알고 계셨나요?", fact:"한국에서 '사이다'는 답답했던 일이 시원하게 풀렸을 때 쓰는 말이기도 합니다. \"완전 사이다!\"",
+      cta:"편의점 김밥과 함께 즐겨 보세요", foot:"샘플 페이지 · 내부 제안용"},
+  zhs:{label:"简体中文", tag:"自1950年起，韩国人的汽水",
+      tasteH:"是什么味道？", taste:"口感清爽、干净透亮的韩国碳酸饮料。",
+      howH:"韩国人这样享用", gimbap:"紫菜包饭", egg:"水煮蛋",
+      how:"紫菜包饭 + 水煮蛋 + Chilsung Cider，是韩国人郊游必带的组合，被称为“郊游三件套”。",
+      factH:"你知道吗？", fact:"在韩国，“사이다（汽水）”也用来形容烦心事被痛快解决时的爽快感。",
+      cta:"搭配便利店的紫菜包饭一起享用吧", foot:"样品页面（内部提案用）"},
+  zht:{label:"繁體中文", tag:"自1950年起，韓國人的汽水",
+      tasteH:"是什麼味道？", taste:"口感清爽、乾淨透亮的韓國碳酸飲料。",
+      howH:"韓國人這樣享用", gimbap:"紫菜飯捲", egg:"水煮蛋",
+      how:"紫菜飯捲 + 水煮蛋 + Chilsung Cider，是韓國人郊遊必帶的組合，被稱為「郊遊三寶」。",
+      factH:"你知道嗎？", fact:"在韓國，「사이다（汽水）」也用來形容煩心事被痛快解決時的爽快感。",
+      cta:"搭配便利商店的紫菜飯捲一起享用吧", foot:"樣品頁面（內部提案用）"},
+  ja:{label:"日本語", tag:"1950年から、韓国のサイダー",
+      tasteH:"どんな味？", taste:"すっきりとした爽快感が楽しめる、韓国の炭酸飲料です。",
+      howH:"韓国ではこう楽しむ", gimbap:"キンパ", egg:"ゆで卵",
+      how:"キンパ + ゆで卵 + チルソンサイダー。韓国の人が遠足に持っていく定番の組み合わせで、「遠足三点セット」と呼ばれています。",
+      factH:"知ってた？", fact:"韓国では「サイダー」は、モヤモヤがスカッと晴れたときにも使う言葉です。",
+      cta:"コンビニのキンパと一緒にどうぞ", foot:"サンプルページ（社内提案用）"},
+  en:{label:"English", tag:"Korea's cider, since 1950",
+      tasteH:"What does it taste like?", taste:"A crisp, clean and refreshing Korean sparkling drink.",
+      howH:"How Koreans enjoy it", gimbap:"Gimbap", egg:"Boiled egg",
+      how:"Gimbap + boiled egg + Chilsung Cider: the classic Korean picnic trio.",
+      factH:"Did you know?", fact:"In Korea, \"cider\" also means that satisfying moment when something frustrating finally clears up.",
+      cta:"Pair it with a convenience-store gimbap", foot:"Sample page (internal proposal)"}
+};
+const order=["zhs","zht","ja","en","ko"];
+function pick(){
+  const q=new URLSearchParams(location.search).get("lang"); if(q&&T[q]) return q;
+  const n=(navigator.language||"").toLowerCase();
+  if(n.startsWith("zh")) return (n.includes("tw")||n.includes("hk")||n.includes("hant"))?"zht":"zhs";
+  if(n.startsWith("ja")) return "ja";
+  if(n.startsWith("ko")) return "ko";
+  return "en";
+}
+function render(l){
+  document.documentElement.lang={zhs:"zh-CN",zht:"zh-TW",ja:"ja",en:"en",ko:"ko"}[l];
+  document.querySelectorAll("[data-k]").forEach(e=>{e.textContent=T[l][e.dataset.k];});
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+}
+const tabs=document.getElementById("tabs");
+order.forEach(l=>{const b=document.createElement("button");b.textContent=T[l].label;b.dataset.l=l;b.onclick=()=>render(l);tabs.appendChild(b);});
+render(pick());
+</script>
+</body>
+</html>
